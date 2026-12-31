@@ -1,0 +1,364 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+/* Phone screens with the browser bars showing. */
+@custom-variant short (@media (max-height: 43rem));
+/* Large monitors and portrait tablets. */
+@custom-variant tall (@media (min-height: 58rem));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ * --popover colours dropdown, select, menu and popover panels and follows --card;
+ * --accent colours their highlighted item.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --font-display: "Rozha One", "Noto Serif Devanagari", Georgia, serif;
+  --font-sans: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+  --color-midnight-deep: var(--midnight-deep);
+  --color-midnight: var(--midnight);
+  --color-midnight-soft: var(--midnight-soft);
+  --color-midnight-mist: var(--midnight-mist);
+  --color-peacock-deep: var(--peacock-deep);
+  --color-peacock: var(--peacock);
+  --color-peacock-soft: var(--peacock-soft);
+  --color-marigold-deep: var(--marigold-deep);
+  --color-marigold: var(--marigold);
+  --color-marigold-light: var(--marigold-light);
+  --color-ivory: var(--ivory);
+  --color-ivory-shade: var(--ivory-shade);
+  --color-skin: var(--skin);
+  --color-skin-shade: var(--skin-shade);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0.5rem;
+
+  /* Paper colours used by the illustrations and the page alike. */
+  --midnight-deep: oklch(0.16 0.05 268);
+  --midnight: oklch(0.21 0.065 267);
+  --midnight-soft: oklch(0.3 0.075 264);
+  --midnight-mist: oklch(0.4 0.075 255);
+  --peacock-deep: oklch(0.31 0.06 215);
+  --peacock: oklch(0.44 0.085 205);
+  --peacock-soft: oklch(0.6 0.095 195);
+  --marigold-deep: oklch(0.62 0.17 47);
+  --marigold: oklch(0.79 0.16 72);
+  --marigold-light: oklch(0.89 0.1 87);
+  --ivory: oklch(0.955 0.025 88);
+  --ivory-shade: oklch(0.88 0.042 84);
+  --skin: oklch(0.7 0.085 57);
+  --skin-shade: oklch(0.61 0.09 50);
+
+  --background: var(--midnight);
+  --foreground: var(--ivory);
+  --card: var(--ivory);
+  --card-foreground: var(--midnight);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: var(--marigold);
+  --primary-foreground: var(--midnight-deep);
+  --secondary: var(--peacock);
+  --secondary-foreground: var(--ivory);
+  --muted: var(--midnight-soft);
+  --muted-foreground: oklch(0.84 0.035 95);
+  --accent: var(--marigold-light);
+  --accent-foreground: var(--midnight-deep);
+  --destructive: oklch(0.577 0.2 27.325);
+  --destructive-foreground: var(--ivory);
+  --border: oklch(0.955 0.025 88 / 18%);
+  --input: oklch(0.955 0.025 88 / 25%);
+  --ring: var(--marigold);
+  --chart-1: var(--marigold);
+  --chart-2: var(--peacock);
+  --chart-3: var(--marigold-deep);
+  --chart-4: var(--peacock-soft);
+  --chart-5: var(--ivory-shade);
+  --sidebar: var(--midnight-deep);
+  --sidebar-foreground: var(--ivory);
+  --sidebar-primary: var(--marigold);
+  --sidebar-primary-foreground: var(--midnight-deep);
+  --sidebar-accent: var(--midnight-soft);
+  --sidebar-accent-foreground: var(--ivory);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--marigold);
+
+  /* The strip at the bottom that the train always occupies. */
+  --track-h: 1.75rem;
+  --train-h: 5.25rem;
+  --train-zone: 12rem;
+  --topbar-h: 4rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --track-h: 2.25rem;
+    --train-h: 7.5rem;
+    --train-zone: 16.5rem;
+  }
+}
+
+@media (max-height: 43rem) {
+  :root {
+    --track-h: 1.25rem;
+    --train-h: 4.25rem;
+    --train-zone: 9.5rem;
+  }
+}
+
+/* Phones held sideways. */
+@media (max-height: 30rem) {
+  :root {
+    --track-h: 1rem;
+    --train-h: 3rem;
+    --train-zone: 6.5rem;
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: var(--topbar-h);
+    scroll-padding-bottom: var(--train-zone);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+}
+
+/* ---------- Ticket: two halves whose saw-tooth edges interlock ---------- */
+@utility ticket-main {
+  --tooth: 7px;
+  margin-bottom: calc(var(--tooth) * -1);
+  mask: conic-gradient(from -45deg at bottom, transparent, black 1deg 89deg, transparent 90deg) 50%
+    0 / calc(var(--tooth) * 2) 100%;
+  @media (min-width: 48rem) {
+    margin: 0 calc(var(--tooth) * -1) 0 0;
+    mask: conic-gradient(from -135deg at right, transparent, black 1deg 89deg, transparent 90deg) 0
+      50% / 100% calc(var(--tooth) * 2);
+  }
+}
+
+@utility ticket-stub {
+  --tooth: 7px;
+  mask: conic-gradient(from 135deg at top, transparent, black 1deg 89deg, transparent 90deg)
+    calc(50% + var(--tooth)) 0 / calc(var(--tooth) * 2) 100%;
+  @media (min-width: 48rem) {
+    mask: conic-gradient(from 45deg at left, transparent, black 1deg 89deg, transparent 90deg) 0
+      calc(50% + var(--tooth)) / 100% calc(var(--tooth) * 2);
+  }
+}
+
+@utility paper-shadow {
+  filter: drop-shadow(0 3px 0 oklch(0.12 0.04 268 / 45%))
+    drop-shadow(0 14px 18px oklch(0.1 0.04 268 / 40%));
+}
+
+/* ---------- Signboard flip ---------- */
+@utility board-scene {
+  perspective: 1100px;
+}
+
+@utility board-flip {
+  transform-style: preserve-3d;
+  transition: transform 1.1s cubic-bezier(0.5, 0, 0.2, 1.15);
+}
+
+@utility board-face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+}
+
+/* ---------- Scene motion ---------- */
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.95;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.25deg);
+  }
+  50% {
+    transform: translateY(-1.5px) rotate(0.3deg);
+  }
+}
+
+@keyframes smoke {
+  0% {
+    transform: translate(0, 0) scale(0.35);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(-90px, -46px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+@keyframes lamp-on {
+  0% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.35;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  46% {
+    opacity: 0.2;
+  }
+  58% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@utility animate-twinkle {
+  animation: twinkle 4s ease-in-out infinite;
+}
+
+@utility animate-sway {
+  animation: sway 2.6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+@utility animate-smoke {
+  animation: smoke 4.4s ease-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+@utility animate-lamp-on {
+  animation: lamp-on 1.3s ease-out forwards;
+}
+
+@utility wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(var(--wheel, 0deg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+/* Three celebratory bursts on arrival; no endlessly flashing fireworks. */
+@keyframes firework {
+  0% {
+    opacity: 0;
+    scale: 0.2;
+  }
+  25% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0.55;
+    scale: 1;
+  }
+}
+.firework {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: firework 1.8s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .firework {
+    animation: none !important;
+    opacity: 0.55;
+  }
+}
