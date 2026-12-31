@@ -1,5 +1,5 @@
-import lakeMemory from "@/assets/lake-memory.jpg.asset.json";
-import chaiMemory from "@/assets/chai-memory.jpg.asset.json";
+import lakeMemory from "@/assets/lake-memory.jpg";
+import chaiMemory from "@/assets/chai-memory.jpg";
 
 /**
  * Every name, date, venue, photo and line about the couple lives here.
@@ -92,16 +92,16 @@ export const wedding = {
 
   memories: [
     {
-      photo: lakeMemory.url,
+      photo: lakeMemory,
       title: "A little lake-side magic",
       caption: "One sunset, a thousand conversations.",
-      alt: "Fictional couple laughing on a boat at sunset",
+      alt: "Couple laughing on a boat at sunset",
     },
     {
-      photo: chaiMemory.url,
+      photo: chaiMemory,
       title: "Chai, chats & window seats",
       caption: "Our favourite kind of journey is together.",
-      alt: "Fictional couple sharing chai beside a night train",
+      alt: "Couple sharing chai beside a train window",
     },
   ],
   functions: [
