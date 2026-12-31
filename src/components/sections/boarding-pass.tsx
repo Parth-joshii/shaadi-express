@@ -15,12 +15,13 @@ function Detail({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function BoardingPass({ onBoard }: { onBoard: () => void }) {
+export function BoardingPass({ onBoard, onTear }: { onBoard: () => void; onTear?: () => void }) {
   const [torn, setTorn] = useState(false);
   const { ticket, venue, bride, groom } = wedding;
 
   const board = () => {
     setTorn(true);
+    onTear?.();
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     window.setTimeout(onBoard, reduced ? 0 : TEAR_MS);
   };
